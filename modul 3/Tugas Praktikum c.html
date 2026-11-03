@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulir Pendaftaran Anggota - Perpus Kota Madiun</title>
+</head>
+<body>
+
+    <h2>Formulir Pendaftaran Anggota Perpustakaan Kota Madiun</h2>
+    
+    <form action="proses_perpus.php" method="post">
+        
+        <!-- Tag <label> dan Input Text (Nama Lengkap) -->
+        <label for="nama">Nama Lengkap:</label><br>
+        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap" required><br><br>
+
+        <!-- Input Text (Nomor Anggota / NIS / NIK) -->
+        <label for="no_identitas">Nomor Identitas (NIK / NIS):</label><br>
+        <input type="text" id="no_identitas" name="no_identitas" placeholder="Masukkan nomor identitas"><br><br>
+
+        <!-- Input Password -->
+        <label for="password">Kata Sandi Akun:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <!-- Input Radio (Jenis Kelamin) -->
+        <label>Jenis Kelamin:</label><br>
+        <input type="radio" id="laki" name="jenis_kelamin" value="Laki-laki">
+        <label for="laki">Laki-laki</label>
+        <input type="radio" id="perempuan" name="jenis_kelamin" value="Perempuan">
+        <label for="perempuan">Perempuan</label><br><br>
+
+        <!-- Tag <select> & <option> (Kategori Anggota) -->
+        <label for="kategori">Kategori Keanggotaan:</label><br>
+        <select id="kategori" name="kategori">
+            <option value="pelajar">Pelajar / Siswa</option>
+            <option value="mahasiswa">Mahasiswa</option>
+            <option value="umum">Masyarakat Umum</option>
+        </select><br><br>
+
+        <!-- Input Checkbox (Minat Baca / Layanan) -->
+        <label>Minat Buku / Layanan:</label><br>
+        <input type="checkbox" id="fiksi" name="minat[]" value="Fiksi">
+        <label for="fiksi">Novel / Fiksi</label><br>
+        <input type="checkbox" id="sains" name="minat[]" value="Sains">
+        <label for="sains">Sains & Teknologi</label><br>
+        <input type="checkbox" id="sejarah" name="minat[]" value="Sejarah">
+        <label for="sejarah">Sejarah & Budaya</label><br><br>
+
+        <!-- Tag <textarea> (Alamat Lengkap) -->
+        <label for="alamat">Alamat Lengkap:</label><br>
+        <textarea id="alamat" name="alamat" rows="4" cols="30" placeholder="Tuliskan alamat domisili di Madiun..."></textarea><br><br>
+
+        <!-- Input Submit & Reset -->
+        <input type="submit" value="Daftar Sekarang">
+        <input type="reset" value="Reset Form">
+
+    </form>
+
+</body>
+</html>

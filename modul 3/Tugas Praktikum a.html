@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulir Klinik Sehat</title>
+</head>
+<body>
+
+    <h2>Formulir Pendaftaran Pasien - Klinik Sehat</h2>
+    
+    <form action="proses_klinik.php" method="post">
+        
+        <!-- Tag <label> dan Input Text -->
+        <label for="nama">Nama Lengkap:</label><br>
+        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap"><br><br>
+
+        <!-- Input Password -->
+        <label for="password">Kata Sandi / PIN:</label><br>
+        <input type="password" id="password" name="password"><br><br>
+
+        <!-- Input Radio -->
+        <label>Jenis Kelamin:</label><br>
+        <input type="radio" id="laku" name="jenis_kelamin" value="Laki-laki">
+        <label for="laki">Laki-laki</label>
+        <input type="radio" id="perempuan" name="jenis_kelamin" value="Perempuan">
+        <label for="perempuan">Perempuan</label><br><br>
+
+        <!-- Input Checkbox -->
+        <label>Poli Tujuan:</label><br>
+        <input type="checkbox" id="poli_umum" name="poli[]" value="Umum">
+        <label for="poli_umum">Poli Umum</label><br>
+        <input type="checkbox" id="poli_gigi" name="poli[]" value="Gigi">
+        <label for="poli_gigi">Poli Gigi</label><br>
+        <input type="checkbox" id="poli_anak" name="poli[]" value="Anak">
+        <label for="poli_anak">Poli Anak</label><br><br>
+
+        <!-- Tag <select> dan <option> -->
+        <label for="dokter">Pilih Dokter Spesialis:</label><br>
+        <select id="dokter" name="dokter">
+            <option value="dr_budi">Dr. Budi, Sp.PD (Penyakit Dalam)</option>
+            <option value="dr_siti">Dr. Siti, Sp.A (Anak)</option>
+            <option value="dr_rudi">Dr. Rudi, Sp.KG (Gigi)</option>
+        </select><br><br>
+
+        <!-- Tag <textarea> -->
+        <label for="keluhan">Keluhan Penyakit:</label><br>
+        <textarea id="keluhan" name="keluhan" rows="4" cols="30" placeholder="Tuliskan keluhan Anda di sini..."></textarea><br><br>
+
+        <!-- Input Submit -->
+        <input type="submit" value="Kirim Pendaftaran">
+        <input type="reset" value="Batal">
+
+    </form>
+
+</body>
+</html>
