@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Konversi Nilai</title>
+</head>
+<body>
+  <h2>Konversi Nilai Angka ke Nilai Huruf</h2>
+
+  <label for="nilai">Masukkan Nilai (0 - 100): </label>
+  <input type="number" id="nilai" min="0" max="100" step="any">
+  <button type="button" onclick="konversiNilai()">Konversi</button>
+
+  <p>Nilai Huruf: <strong id="hasil">-</strong></p>
+
+  <script>
+    function konversiNilai() {
+      const input = document.getElementById("nilai").value;
+      const hasilEl = document.getElementById("hasil");
+
+      if (input === "") {
+        hasilEl.textContent = "Masukkan nilai terlebih dahulu";
+        return;
+      }
+
+      const nilai = Number(input);
+      let huruf = "";
+
+      if (nilai >= 0 && nilai <= 40) {
+        huruf = "E";
+      } else if (nilai > 40 && nilai <= 55) {
+        huruf = "D";
+      } else if (nilai > 55 && nilai <= 60) {
+        huruf = "C";
+      } else if (nilai > 60 && nilai <= 65) {
+        huruf = "BC";
+      } else if (nilai > 65 && nilai <= 70) {
+        huruf = "B";
+      } else if (nilai > 70 && nilai <= 80) {
+        huruf = "AB";
+      } else if (nilai >= 81 && nilai <= 100) {
+        huruf = "A";
+      } else {
+        huruf = "Nilai di luar rentang 0 - 100";
+      }
+
+      hasilEl.textContent = huruf;
+    }
+  </script>
+
+  <script>
+    <!--
+    document.write("<br><small>Dimodifikasi terakhir pada " + document.lastModified + "</small>");
+    //-->
+  </script>
+</body>
+</html>

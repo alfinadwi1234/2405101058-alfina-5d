@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Sederhana</title>
+</head>
+<body>
+  <h2>Kalkulator Sederhana</h2>
+
+  <label for="bil1">Bil 1: </label>
+  <input type="number" id="bil1" step="any"><br><br>
+
+  <label for="bil2">Bil 2: </label>
+  <input type="number" id="bil2" step="any"><br><br>
+
+  <button type="button" onclick="hitung('+')">+</button>
+  <button type="button" onclick="hitung('-')">-</button>
+  <button type="button" onclick="hitung('*')">x</button>
+  <button type="button" onclick="hitung('/')">/</button><br><br>
+
+  <label for="hasil">Hasil: </label>
+  <input type="text" id="hasil" readonly>
+
+  <script>
+    function hitung(operator) {
+      const bil1 = parseFloat(document.getElementById("bil1").value);
+      const bil2 = parseFloat(document.getElementById("bil2").value);
+      const hasilEl = document.getElementById("hasil");
+
+      if (isNaN(bil1) || isNaN(bil2)) {
+        hasilEl.value = "Input tidak valid";
+        return;
+      }
+
+      let hasil;
+      switch (operator) {
+        case "+":
+          hasil = bil1 + bil2;
+          break;
+        case "-":
+          hasil = bil1 - bil2;
+          break;
+        case "*":
+          hasil = bil1 * bil2;
+          break;
+        case "/":
+          if (bil2 === 0) {
+            hasilEl.value = "Tidak bisa dibagi 0";
+            return;
+          }
+          hasil = bil1 / bil2;
+          break;
+      }
+
+      hasilEl.value = hasil;
+    }
+  </script>
+
+  <script>
+    <!--
+    document.write("<br><small>Dimodifikasi terakhir pada " + document.lastModified + "</small>");
+    //-->
+  </script>
+</body>
+</html>

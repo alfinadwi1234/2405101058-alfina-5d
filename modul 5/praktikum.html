@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Portofolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+    }
+
+    /* Header / Judul */
+    .page-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .page-header h1 {
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Hero / Tentang Aku */
+    .about-banner {
+      position: relative;
+      min-height: 200px;
+      padding: 28px 24px;
+      background: linear-gradient(rgba(20, 25, 35, 0.65), rgba(20, 25, 35, 0.65)),
+                  url("banner.jpg") center / cover no-repeat;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-banner h2 {
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .about-banner p {
+      max-width: 520px;
+      font-size: 0.92rem;
+    }
+
+    /* Navigasi Jenjang (Flexbox) */
+    .edu-nav {
+      display: flex;
+      gap: 10px;
+      padding: 16px 24px;
+      background-color: #fafafa;
+      border-bottom: 1px solid #e5e5e5;
+      flex-wrap: wrap;
+    }
+
+    .edu-btn {
+      flex: 1;
+      min-width: 80px;
+      padding: 10px 14px;
+      background-color: #6c757d;
+      color: #fff;
+      border: 1px solid #5a6268;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .edu-btn:hover,
+    .edu-btn.active {
+      background-color: #343a40;
+    }
+
+    /* Konten Kisah Sekolahku */
+    .story-section {
+      padding: 20px 24px;
+      min-height: 120px;
+      font-size: 0.95rem;
+    }
+
+    .story-section strong {
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .page-footer {
+      padding: 12px 24px;
+      background-color: #222;
+      color: #ccc;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Web Portofolio</h1>
+    </header>
+
+    <section class="about-banner">
+      <h2>Tentang Aku</h2>
+      <p>
+        Perkenalkan, saya mahasiswa yang sedang mempelajari pengembangan web dan
+        penataan layout menggunakan HTML dan CSS.
+      </p>
+    </section>
+
+    <nav class="edu-nav" aria-label="Jenjang Pendidikan">
+      <button class="edu-btn active" type="button" onclick="ubahKisah('SD', this)">SD</button>
+      <button class="edu-btn" type="button" onclick="ubahKisah('SMP', this)">SMP</button>
+      <button class="edu-btn" type="button" onclick="ubahKisah('SMA', this)">SMA</button>
+      <button class="edu-btn" type="button" onclick="ubahKisah('S1', this)">S1</button>
+    </nav>
+
+    <main class="story-section">
+      <p id="kisah-teks">
+        <strong>Kisah Sekolahku :</strong> Catatan masa SD—mulai belajar membaca, menulis,
+        berhitung, serta mengikuti kegiatan ekstrakurikuler dasar.
+      </p>
+    </main>
+
+    <footer class="page-footer">
+      &copy; 2026 Web Portofolio
+    </footer>
+  </div>
+
+  <script>
+    const dataKisah = {
+      SD: "Catatan masa SD—mulai belajar membaca, menulis, berhitung, serta mengikuti kegiatan ekstrakurikuler dasar.",
+      SMP: "Catatan masa SMP—mulai aktif berorganisasi, mengenal komputer, dan memperluas pertemanan.",
+      SMA: "Catatan masa SMA—fokus mendalami mata pelajaran jurusan, proyek kelompok, dan persiapan kuliah.",
+      S1: "Catatan masa kuliah S1—mempelajari pemrograman, basis data, perancangan sistem, dan pengembangan web."
+    };
+
+    function ubahKisah(jenjang, tombol) {
+      document.querySelectorAll(".edu-btn").forEach((btn) => btn.classList.remove("active"));
+      tombol.classList.add("active");
+      document.getElementById("kisah-teks").innerHTML =
+        `<strong>Kisah Sekolahku :</strong> ${dataKisah[jenjang]}`;
+    }
+  </script>
+</body>
+</html>
