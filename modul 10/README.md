@@ -1,5 +1,5 @@
 # Repository Praktikum Pemrograman Web
-- Nama:*Alfina Dwi R.
+- Nama:Alfina Dwi R.
 - NIM:2405101058
 - Kelas: 5D
 - Mata Kuliah: Pemrograman Web
